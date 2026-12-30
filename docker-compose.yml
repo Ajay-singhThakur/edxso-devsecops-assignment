@@ -91,6 +91,17 @@ services:
     networks:
       - edxso-network
 
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: edxso-frontend
+    restart: unless-stopped
+    expose:
+      - "80"
+    networks:
+      - edxso-network
+
   nginx:
     image: nginx:1.27-alpine
     container_name: edxso-nginx
@@ -101,6 +112,7 @@ services:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
     depends_on:
       - api
+      - frontend
     networks:
       - edxso-network
 
