@@ -1,0 +1,41 @@
+groups:
+  - name: edxso-alerts
+    rules:
+
+      - alert: APIUnavailable
+        expr: up{job="edxso-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "EDXSO API is unavailable"
+          description: "Prometheus cannot scrape the API."
+
+      - alert: HighAPIErrorRate
+        expr: |
+          (
+            sum(rate(http_requests_total{status=~"5.."}[5m]))
+            /
+            clamp_min(sum(rate(http_requests_total[5m])), 0.001)
+          ) > 0.05
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High API server error rate"
+          description: "More than 5% of API requests are returning 5xx responses."
+
+      - alert: HighAPIResponseTime
+        expr: |
+          histogram_quantile(
+            0.95,
+            sum by (le) (
+              rate(http_request_duration_seconds_bucket[5m])
+            )
+          ) > 2
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "API response time is high"
+          description: "The API p95 response time is above 2 seconds."

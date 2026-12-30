@@ -1,0 +1,6 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+GET,/api/jobs/[job_id],HTTPError('503 Server Error: Service Temporarily Unavailable for url: /api/jobs/[job_id]'),18,2026-12-30T11:49:41Z,2026-12-30T11:49:46Z
+POST,/api/auth/login,HTTPError('503 Server Error: Service Temporarily Unavailable for url: /api/auth/login'),9,2026-12-30T11:49:41Z,2026-12-30T11:49:46Z
+SETUP,register_user,Exception('<html>\r\n<head><title>503 Service Temporarily Unavailable</title></head>\r\n<body>\r\n<center><h1>503 Service Temporarily Unavailable</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n'),166,2026-12-30T11:49:41Z,2026-12-30T11:49:45Z
+POST,/api/generate,HTTPError('503 Server Error: Service Temporarily Unavailable for url: /api/generate'),10,2026-12-30T11:49:41Z,2026-12-30T11:49:46Z
+POST,/api/auth/register,HTTPError('503 Server Error: Service Temporarily Unavailable for url: /api/auth/register'),166,2026-12-30T11:49:41Z,2026-12-30T11:49:45Z

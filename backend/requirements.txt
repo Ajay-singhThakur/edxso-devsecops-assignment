@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+redis
+rq
+sqlalchemy
+psycopg2-binary
+prometheus-client
+python-dotenv
+pydantic-settings
+PyJWT
+pwdlib[argon2]

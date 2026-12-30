@@ -1,0 +1,8 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /mnt/c/Users/Ajayt/OneDrive/Attachments/Desktop/edxso-devsecops-assignment/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /mnt/c/Users/Ajayt/OneDrive/Attachments/Desktop/edxso-devsecops-assignment
+plugins: anyio-4.17.0
+collecting ... collected 1 item
+
+backend/tests/test_api_integration.py::test_complete_application_workflow 
