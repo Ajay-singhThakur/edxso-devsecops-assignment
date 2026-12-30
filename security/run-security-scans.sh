@@ -16,7 +16,7 @@ if ! command -v gitleaks >/dev/null 2>&1; then
     exit 1
 fi
 
-gitleaks git --redact
+gitleaks detect --source . --redact
 
 echo "[3/3] Docker image vulnerability scan"
 if ! command -v trivy >/dev/null 2>&1; then

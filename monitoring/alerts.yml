@@ -39,3 +39,33 @@ groups:
         annotations:
           summary: "API response time is high"
           description: "The API p95 response time is above 2 seconds."
+      - alert: AuthenticationFailureSpike
+        expr: |
+          sum(
+            increase(
+              http_requests_total{
+                path="/api/auth/login",
+                status="401"
+              }[5m]
+            )
+          ) >= 5
+        for: 1m
+        labels:
+          severity: warning
+          category: security
+        annotations:
+          summary: "Unusual number of failed login attempts"
+          description: "Five or more failed login attempts were recorded within five minutes."
+
+      - alert: HighClientErrorRate
+        expr: |
+          sum(
+            rate(http_requests_total{status=~"401|403|404|429"}[5m])
+          ) > 0.2
+        for: 2m
+        labels:
+          severity: warning
+          category: security
+        annotations:
+          summary: "Elevated unauthorized or rejected request rate"
+          description: "The application is receiving an unusually high rate of unauthorized, forbidden, missing-resource, or rate-limited requests."

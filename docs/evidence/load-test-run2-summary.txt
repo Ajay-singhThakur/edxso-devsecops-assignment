@@ -1,0 +1,43 @@
+EDXSO DevSecOps Assignment - Load Test Run 2
+
+Test configuration:
+- Simulated users: 50
+- Spawn rate: 5 users/second
+- Duration: 3 minutes
+- Load-test endpoint: local Nginx proxy
+- Authentication: dedicated test account
+- Each simulated user submitted a unique job.
+
+HTTP results:
+- Total requests: 2,225
+- Failed requests: 0
+- Failure rate: 0%
+- Aggregate throughput: 46.26 requests/second
+- Average response time: 14.17 ms
+- Median response time: 8 ms
+- P95 response time: 35 ms
+- Maximum response time: 320 ms
+
+POST /api/generate:
+- Requests: 50
+- Failures: 0
+- Average response time: 95.21 ms
+- P95 response time: 250 ms
+
+GET /api/jobs/{id}:
+- Requests: 2,175
+- Failures: 0
+- Average response time: 12.30 ms
+- P95 response time: 21 ms
+
+Queue observation:
+- Redis queue length at the end-of-test check: 49.
+- Worker job-processing capacity requires further investigation.
+
+Limitations:
+- All simulated users shared one dedicated test account.
+- This test measures HTTP/API behavior and queue submission, not
+  successful completion of all 50 jobs within the test duration.
+- The general Nginx API rate limit was temporarily increased for
+  this isolated performance test. Authentication-specific limits
+  remained enabled.

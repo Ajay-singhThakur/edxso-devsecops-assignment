@@ -1,0 +1,38 @@
+=== Security alert definitions ===
+42:      - alert: AuthenticationFailureSpike
+43-        expr: |
+44-          sum(
+45-            increase(
+46-              http_requests_total{
+47-                path="/api/auth/login",
+48-                status="401"
+49-              }[5m]
+50-            )
+51-          ) >= 5
+52-        for: 1m
+53-        labels:
+54-          severity: warning
+55-          category: security
+56-        annotations:
+57-          summary: "Unusual number of failed login attempts"
+--
+60:      - alert: HighClientErrorRate
+61-        expr: |
+62-          sum(
+63-            rate(http_requests_total{status=~"401|403|404|429"}[5m])
+64-          ) > 0.2
+65-        for: 2m
+66-        labels:
+67-          severity: warning
+68-          category: security
+69-        annotations:
+70-          summary: "Elevated unauthorized or rejected request rate"
+71-          description: "The application is receiving an unusually high rate of unauthorized, forbidden, missing-resource, or rate-limited requests."
+
+=== Prometheus rule validation ===
+Checking /etc/prometheus/alerts.yml
+  SUCCESS: 5 rules found
+
+
+=== Current alert rules ===
+{"status":"success","data":{"groups":[{"name":"edxso-alerts","file":"/etc/prometheus/alerts.yml","rules":[{"state":"inactive","name":"APIUnavailable","query":"up{job=\"edxso-api\"} == 0","duration":60,"keepFiringFor":0,"labels":{"severity":"critical"},"annotations":{"description":"Prometheus cannot scrape the API.","summary":"EDXSO API is unavailable"},"alerts":[],"health":"ok","evaluationTime":0.000322402,"lastEvaluation":"2026-12-30T12:46:05.388749413Z","type":"alerting"},{"state":"inactive","name":"HighAPIErrorRate","query":"(sum(rate(http_requests_total{status=~\"5..\"}[5m])) / clamp_min(sum(rate(http_requests_total[5m])), 0.001)) \u003e 0.05","duration":120,"keepFiringFor":0,"labels":{"severity":"warning"},"annotations":{"description":"More than 5% of API requests are returning 5xx responses.","summary":"High API server error rate"},"alerts":[],"health":"ok","evaluationTime":0.000366546,"lastEvaluation":"2026-12-30T12:46:05.389077616Z","type":"alerting"},{"state":"inactive","name":"HighAPIResponseTime","query":"histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket[5m]))) \u003e 2","duration":120,"keepFiringFor":0,"labels":{"severity":"warning"},"annotations":{"description":"The API p95 response time is above 2 seconds.","summary":"API response time is high"},"alerts":[],"health":"ok","evaluationTime":0.000803437,"lastEvaluation":"2026-12-30T12:46:05.389447659Z","type":"alerting"},{"state":"inactive","name":"AuthenticationFailureSpike","query":"sum(increase(http_requests_total{path=\"/api/auth/login\",status=\"401\"}[5m])) \u003e= 5","duration":60,"keepFiringFor":0,"labels":{"category":"security","severity":"warning"},"annotations":{"description":"Five or more failed login attempts were recorded within five minutes.","summary":"Unusual number of failed login attempts"},"alerts":[],"health":"ok","evaluationTime":0.000088689,"lastEvaluation":"2026-12-30T12:46:05.390255133Z","type":"alerting"},{"state":"inactive","name":"HighClientErrorRate","query":"sum(rate(http_requests_total{status=~\"401|403|404|429\"}[5m])) \u003e 0.2","duration":120,"keepFiringFor":0,"labels":{"category":"security","severity":"warning"},"annotations":{"description":"The application is receiving an unusually high rate of unauthorized, forbidden, missing-resource, or rate-limited requests.","summary":"Elevated unauthorized or rejected request rate"},"alerts":[],"health":"ok","evaluationTime":0.000069932,"lastEvaluation":"2026-12-30T12:46:05.390346817Z","type":"alerting"}],"interval":15,"limit":0,"evaluationTime":0.001713555,"lastEvaluation":"2026-12-30T12:46:05.388704478Z"}]}}

@@ -77,10 +77,14 @@ def process_video_job(job_id: str):
             .first()
         )
 
-        if job is None or job.status in ("succeeded", "failed"):
+        # Only one worker may claim a queued job.
+        # The row lock prevents simultaneous claims.
+        if job is None or job.status != "queued":
+            db.rollback()
             return
 
         job.status = "processing"
+        job.updated_at = datetime.now(timezone.utc)
         db.commit()
 
         minimum = int(os.getenv("JOB_DURATION_MIN", "30"))
