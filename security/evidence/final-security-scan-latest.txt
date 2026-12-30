@@ -1,0 +1,4 @@
+==================================
+EDXSO SECURITY SCANNING
+==================================
+[1/3] Dependency vulnerability scan
