@@ -1,0 +1,20 @@
+=== Authentication rate-limit configuration ===
+10:    limit_req_zone $binary_remote_addr zone=login_limit:10m rate=5r/m;
+11:    limit_req_zone $binary_remote_addr zone=register_limit:10m rate=3r/m;
+16:    limit_req_status 429;
+31:            limit_req zone=login_limit burst=2 nodelay;
+44:            limit_req zone=register_limit burst=2 nodelay;
+
+=== Nginx validation ===
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+
+=== Login rate-limit test ===
+Request 1: 401
+Request 2: 401
+Request 3: 401
+Request 4: 429
+Request 5: 429
+
+=== Application health ===
+200

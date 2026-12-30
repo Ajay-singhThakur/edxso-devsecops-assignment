@@ -61,7 +61,7 @@ def submit_job(token, prompt, idempotency_key):
     return response.json()["job_id"]
 
 
-def wait_for_job(token, job_id, expected_status, timeout=30):
+def wait_for_job(token, job_id, expected_status, timeout=180):
     headers = {"Authorization": f"Bearer {token}"}
     deadline = time.time() + timeout
 

@@ -1,0 +1,25 @@
+=== Docker Compose services ===
+NAME               IMAGE                               COMMAND                  SERVICE      CREATED          STATUS                 PORTS
+edxso-api          edxso-devsecops-assignment-api      "uvicorn app.main:ap…"   api          2 hours ago      Up 2 hours (healthy)   8000/tcp
+edxso-db           postgres:16-alpine                  "docker-entrypoint.s…"   db           2 hours ago      Up 2 hours (healthy)   5432/tcp
+edxso-grafana      grafana/grafana:11.5.2              "/run.sh"                grafana      2 hours ago      Up 2 hours             0.0.0.0:3001->3000/tcp, [::]:3001->3000/tcp
+edxso-nginx        nginx:1.27-alpine                   "/docker-entrypoint.…"   nginx        2 hours ago      Up 2 hours             0.0.0.0:8081->80/tcp, [::]:8081->80/tcp
+edxso-prometheus   prom/prometheus:v3.2.1              "/bin/prometheus --c…"   prometheus   2 hours ago      Up 2 hours             0.0.0.0:9090->9090/tcp, [::]:9090->9090/tcp
+edxso-redis        redis:7-alpine                      "docker-entrypoint.s…"   redis        3 hours ago      Up 3 hours (healthy)   6379/tcp
+edxso-worker       edxso-devsecops-assignment-worker   "python -m app.worker"   worker       31 minutes ago   Up 31 minutes          8000/tcp
+
+=== Listening ports ===
+State  Recv-Q Send-Q  Local Address:Port  Peer Address:PortProcess
+LISTEN 0      511           0.0.0.0:80         0.0.0.0:*          
+LISTEN 0      4096          0.0.0.0:9090       0.0.0.0:*          
+LISTEN 0      4096        127.0.0.1:46839      0.0.0.0:*          
+LISTEN 0      4096          0.0.0.0:3001       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.54:53         0.0.0.0:*          
+LISTEN 0      1000   10.255.255.254:53         0.0.0.0:*          
+LISTEN 0      4096          0.0.0.0:8081       0.0.0.0:*          
+LISTEN 0      4096    127.0.0.53%lo:53         0.0.0.0:*          
+LISTEN 0      511              [::]:80            [::]:*          
+LISTEN 0      4096             [::]:9090          [::]:*          
+LISTEN 0      4096             [::]:3001          [::]:*          
+LISTEN 0      4096             [::]:8081          [::]:*          
+LISTEN 0      50                  *:8080             *:*          

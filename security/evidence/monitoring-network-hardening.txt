@@ -1,0 +1,13 @@
+=== BEFORE: All-interface exposure ===
+Prometheus: 0.0.0.0:9090
+Grafana: 0.0.0.0:3001
+
+=== AFTER: Current listening ports ===
+LISTEN 0      4096        127.0.0.1:3001       0.0.0.0:*          
+LISTEN 0      4096        127.0.0.1:9090       0.0.0.0:*          
+
+=== Prometheus health ===
+200
+
+=== Grafana health ===
+200

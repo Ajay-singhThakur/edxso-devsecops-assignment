@@ -1,0 +1,15 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /mnt/c/Users/Ajayt/OneDrive/Attachments/Desktop/edxso-devsecops-assignment
+collecting ... collected 1 item
+
+backend/tests/test_api_integration.py::test_complete_application_workflow PASS: registration and login
+PASS: authentication protection
+PASS: successful background job
+PASS: idempotency prevents duplicate charging
+PASS: failed job credit refund
+PASS: cross-user job access protection
+PASSED
+
+======================== 1 passed in 132.74s (0:02:12) =========================
